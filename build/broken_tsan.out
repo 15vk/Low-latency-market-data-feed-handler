@@ -1,0 +1,175 @@
+test_spsc (BROKEN_ORDERING: relaxed only; ThreadSanitizer is EXPECTED to report a data race)
+  t_two_threads_medium_ring                           ==================
+WARNING: ThreadSanitizer: data race (pid=17933)
+  Read of size 8 at 0x728000001000 by thread T1:
+    #0 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}::operator()() const tests/test_spsc.cpp:69 (test_spsc_broken_tsan+0x5792) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x5792)
+    #2 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x5792)
+    #3 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x5792)
+    #4 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x5792)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x5792)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Previous write of size 8 at 0x728000001000 by thread T2:
+    #0 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}::operator()() const tests/test_spsc.cpp:76 (test_spsc_broken_tsan+0x5a33) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x5a33)
+    #2 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x5a33)
+    #3 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x5a33)
+    #4 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x5a33)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x5a33)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Location is heap block of size 4096 at 0x728000001000 allocated by main thread:
+    #0 aligned_alloc ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:822 (libtsan.so.2+0x545b3) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 q::Slots<Msg>::Slots(unsigned long) include/spsc_ring.hpp:42 (test_spsc_broken_tsan+0x8d01) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #2 q::SpscRing<Msg, q::Relaxed>::SpscRing(unsigned long) include/spsc_ring.hpp:57 (test_spsc_broken_tsan+0x8d01)
+    #3 void run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool) tests/test_spsc.cpp:62 (test_spsc_broken_tsan+0x8d01)
+    #4 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #5 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T1 (tid=17935, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T2 (tid=17936, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+SUMMARY: ThreadSanitizer: data race tests/test_spsc.cpp:69 in run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}::operator()() const
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17933)
+  Read of size 8 at 0x728000001008 by thread T1:
+    #0 valid tests/test_spsc.cpp:16 (test_spsc_broken_tsan+0x57e5) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}::operator()() const tests/test_spsc.cpp:70 (test_spsc_broken_tsan+0x57e5)
+    #2 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x57e5)
+    #3 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x57e5)
+    #4 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x57e5)
+    #5 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x57e5)
+    #6 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x57e5)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Previous write of size 8 at 0x728000001008 by thread T2:
+    #0 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}::operator()() const tests/test_spsc.cpp:76 (test_spsc_broken_tsan+0x5a33) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x5a33)
+    #2 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x5a33)
+    #3 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x5a33)
+    #4 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x5a33)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x5a33)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Location is heap block of size 4096 at 0x728000001000 allocated by main thread:
+    #0 aligned_alloc ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:822 (libtsan.so.2+0x545b3) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 q::Slots<Msg>::Slots(unsigned long) include/spsc_ring.hpp:42 (test_spsc_broken_tsan+0x8d01) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #2 q::SpscRing<Msg, q::Relaxed>::SpscRing(unsigned long) include/spsc_ring.hpp:57 (test_spsc_broken_tsan+0x8d01)
+    #3 void run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool) tests/test_spsc.cpp:62 (test_spsc_broken_tsan+0x8d01)
+    #4 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #5 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T1 (tid=17935, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T2 (tid=17936, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+SUMMARY: ThreadSanitizer: data race tests/test_spsc.cpp:16 in valid
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17933)
+  Read of size 8 at 0x728000001010 by thread T1:
+    #0 valid tests/test_spsc.cpp:16 (test_spsc_broken_tsan+0x5683) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}::operator()() const tests/test_spsc.cpp:70 (test_spsc_broken_tsan+0x5683)
+    #2 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x5683)
+    #3 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x5683)
+    #4 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x5683)
+    #5 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x5683)
+    #6 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x5683)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Previous write of size 8 at 0x728000001010 by thread T2:
+    #0 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}::operator()() const tests/test_spsc.cpp:76 (test_spsc_broken_tsan+0x5a33) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x5a33)
+    #2 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x5a33)
+    #3 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x5a33)
+    #4 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x5a33)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x5a33)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Location is heap block of size 4096 at 0x728000001000 allocated by main thread:
+    #0 aligned_alloc ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:822 (libtsan.so.2+0x545b3) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 q::Slots<Msg>::Slots(unsigned long) include/spsc_ring.hpp:42 (test_spsc_broken_tsan+0x8d01) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #2 q::SpscRing<Msg, q::Relaxed>::SpscRing(unsigned long) include/spsc_ring.hpp:57 (test_spsc_broken_tsan+0x8d01)
+    #3 void run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool) tests/test_spsc.cpp:62 (test_spsc_broken_tsan+0x8d01)
+    #4 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #5 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T1 (tid=17935, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T2 (tid=17936, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+SUMMARY: ThreadSanitizer: data race tests/test_spsc.cpp:16 in valid
+==================
+==================
+WARNING: ThreadSanitizer: data race (pid=17933)
+  Read of size 8 at 0x728000001018 by thread T1:
+    #0 valid tests/test_spsc.cpp:16 (test_spsc_broken_tsan+0x569c) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}::operator()() const tests/test_spsc.cpp:70 (test_spsc_broken_tsan+0x569c)
+    #2 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x569c)
+    #3 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x569c)
+    #4 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x569c)
+    #5 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x569c)
+    #6 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#1}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x569c)
+    #7 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Previous write of size 8 at 0x728000001018 by thread T2:
+    #0 run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}::operator()() const tests/test_spsc.cpp:76 (test_spsc_broken_tsan+0x5a33) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #1 void std::__invoke_impl<void, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(std::__invoke_other, run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:61 (test_spsc_broken_tsan+0x5a33)
+    #2 std::__invoke_result<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>::type std::__invoke<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}>(run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}&&) /usr/include/c++/13/bits/invoke.h:96 (test_spsc_broken_tsan+0x5a33)
+    #3 void std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) /usr/include/c++/13/bits/std_thread.h:292 (test_spsc_broken_tsan+0x5a33)
+    #4 std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> >::operator()() /usr/include/c++/13/bits/std_thread.h:299 (test_spsc_broken_tsan+0x5a33)
+    #5 std::thread::_State_impl<std::thread::_Invoker<std::tuple<run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool)::{lambda()#2}> > >::_M_run() /usr/include/c++/13/bits/std_thread.h:244 (test_spsc_broken_tsan+0x5a33)
+    #6 <null> <null> (libstdc++.so.6+0xecdb3) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+
+  Location is heap block of size 4096 at 0x728000001000 allocated by main thread:
+    #0 aligned_alloc ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:822 (libtsan.so.2+0x545b3) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 q::Slots<Msg>::Slots(unsigned long) include/spsc_ring.hpp:42 (test_spsc_broken_tsan+0x8d01) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #2 q::SpscRing<Msg, q::Relaxed>::SpscRing(unsigned long) include/spsc_ring.hpp:57 (test_spsc_broken_tsan+0x8d01)
+    #3 void run_two_threads<q::SpscRing<Msg, q::Relaxed> >(unsigned long, unsigned long, bool) tests/test_spsc.cpp:62 (test_spsc_broken_tsan+0x8d01)
+    #4 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #5 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T1 (tid=17935, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+  Thread T2 (tid=17936, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:1022 (libtsan.so.2+0x5ac1a) (BuildId: 5fc0f2e673f5b4be0aad3d8655c5e64df1182c0e)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (libstdc++.so.6+0xeceb0) (BuildId: 57a9dd43a3235c9d3e79061b1d6305ac556a754e)
+    #2 t_two_threads_medium_ring() tests/test_spsc.cpp:83 (test_spsc_broken_tsan+0x51ec) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+    #3 main tests/test_spsc.cpp:99 (test_spsc_broken_tsan+0x5278) (BuildId: e90134fbcf87199405b5913aaa4eb51ea5876202)
+
+SUMMARY: ThreadSanitizer: data race tests/test_spsc.cpp:16 in valid
+==================
+ok
+test_spsc[broken]: all tests passed
+ThreadSanitizer: reported 4 warnings

@@ -1,0 +1,9 @@
+[info] fuzz: 600000 inputs, 190476 accepted as fully valid, rest rejected cleanly
+[test] all 10 feed-parser tests passed
+packet pool: 4096 packets, avg 10.5 messages, avg 227 bytes each
+zero-copy parse (handler sums fields)     :   57.7 ns/packet |  5.48 ns/message |  182.6 M messages/s
+copy into reused vector                   :   57.7 ns/packet |  5.48 ns/message
+copy into NEW vector each packet (malloc) :  129.7 ns/packet | 12.31 ns/message   (2.2x slower than zero-copy)
+per-packet parse, timed one by one n=1000000   min 20 | p50 71 | p90 101 | p99 121 | p99.9 191 | p99.99 463 | max 51608 | mean 69.5 (ns)
+timer floor (empty region)         n=1000000   min 10 | p50 20 | p90 20 | p99 20 | p99.9 20 | p99.99 20 | max 20639 | mean 18.0 (ns)
+   => floor-corrected p50 ~ 51 ns, p99 ~ 101 ns per packet

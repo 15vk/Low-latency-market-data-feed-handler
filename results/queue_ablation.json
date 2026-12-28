@@ -1,0 +1,64 @@
+{
+ "rows": [
+  {
+   "label": "lock-free SPSC ring + V2",
+   "queue": "spsc",
+   "book": "v2",
+   "mmsgs_per_s": 51.7596,
+   "min": 51.1082,
+   "max": 52.6486,
+   "runs": 3,
+   "digest_match_all": true
+  },
+  {
+   "label": "mutex ring (polling) + V2",
+   "queue": "mutex",
+   "book": "v2",
+   "mmsgs_per_s": 20.2789,
+   "min": 17.5069,
+   "max": 22.9897,
+   "runs": 3,
+   "digest_match_all": true
+  },
+  {
+   "label": "mutex + condvar + V2",
+   "queue": "cv",
+   "book": "v2",
+   "mmsgs_per_s": 16.3438,
+   "min": 14.9411,
+   "max": 18.7564,
+   "runs": 3,
+   "digest_match_all": true
+  },
+  {
+   "label": "lock-free SPSC ring + V1",
+   "queue": "spsc",
+   "book": "v1",
+   "mmsgs_per_s": 12.3659,
+   "min": 11.9574,
+   "max": 12.556,
+   "runs": 3,
+   "digest_match_all": true
+  },
+  {
+   "label": "mutex ring (polling) + V1",
+   "queue": "mutex",
+   "book": "v1",
+   "mmsgs_per_s": 9.7752,
+   "min": 9.72837,
+   "max": 9.85119,
+   "runs": 3,
+   "digest_match_all": true
+  },
+  {
+   "label": "mutex + condvar + V1",
+   "queue": "cv",
+   "book": "v1",
+   "mmsgs_per_s": 8.94185,
+   "min": 8.8801,
+   "max": 9.35873,
+   "runs": 3,
+   "digest_match_all": true
+  }
+ ]
+}

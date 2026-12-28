@@ -1,0 +1,23 @@
+g++ -std=c++20 -O1 -g -fsanitize=thread -Wall -Wextra -Iinclude -Itests tests/test_spsc.cpp -o build/test_spsc_tsan -pthread
+g++ -std=c++20 -O1 -g -fsanitize=thread -Wall -Wextra -Iinclude src/pipeline.cpp -o build/pipeline_tsan -pthread
+g++ -std=c++20 -O1 -g -fsanitize=thread -DBROKEN_ORDERING -Iinclude -Itests tests/test_spsc.cpp -o build/test_spsc_broken_tsan -pthread
+== ThreadSanitizer: ring tests
+test_spsc
+  t_single_thread_semantics                           ok
+  t_claim_commit_in_place                             ok
+  t_capacity_must_be_power_of_two                     ok
+  t_alignment_no_false_sharing                        ok
+  t_two_threads_small_ring                            ok
+  t_two_threads_medium_ring                           ok
+  t_two_threads_pinned                                ok
+  t_mutex_ring_two_threads                            ok
+  t_cv_ring_two_threads                               ok
+  t_cv_ring_close_wakes_sleeper                       ok
+test_spsc: all tests passed
+== ThreadSanitizer: full pipeline, all three queues
+  pipeline[spsc] under TSan: no race reported
+  pipeline[mutex] under TSan: no race reported
+  pipeline[cv] under TSan: no race reported
+PIPELINE_TSAN_OK
+== ThreadSanitizer on a ring built with relaxed memory orders (a race is EXPECTED)
+  TSan reported the race, as it must. NEGATIVE_OK

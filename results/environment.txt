@@ -1,0 +1,19 @@
+date:        2026-12-25T16:58:21Z
+host:        Linux Sanji 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+cpu:         AMD Ryzen 7 7735HS with Radeon Graphics
+cpus online: 16
+             Thread(s) per core:                   2
+             Core(s) per socket:                   8
+             Socket(s):                            1
+             Virtualization:                       AMD-V
+             Hypervisor vendor:                    Microsoft
+             Virtualization type:                  full
+             L1d cache:                            256 KiB (8 instances)
+             L2 cache:                             4 MiB (8 instances)
+             L3 cache:                             16 MiB (1 instance)
+vm:          yes (virtual machine)
+governor:    not exposed
+compiler:    g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+python:      Python 3.12.3
+wsl:         yes
+perf:        not installed

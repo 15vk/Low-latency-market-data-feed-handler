@@ -1,0 +1,98 @@
+g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -Wall -Wextra -Iinclude tests/test_feed.cpp -o build/test_feed_asan
+g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -Wall -Wextra -Iinclude -Itests tests/test_order_book.cpp -o build/test_order_book_asan
+g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=undefined -Wall -Wextra -Iinclude -Itests tests/test_spsc.cpp -o build/test_spsc_asan -pthread
+g++ -std=c++20 -O2 -DNDEBUG -march=native -Wall -Wextra -Iinclude -Itests tests/test_spsc.cpp -o build/test_spsc_o2 -pthread
+g++ -std=c++20 -O2 -DNDEBUG -march=native -Wall -Wextra -Iinclude -Itests tests/test_order_book.cpp -o build/test_order_book_o2
+./build/test_feed_asan
+[info] fuzz: 600000 inputs, 190476 accepted as fully valid, rest rejected cleanly
+[test] all 10 feed-parser tests passed
+./build/test_order_book_asan
+test_order_book
+  t_basic<BookV1>                                     ok
+  t_basic<BookV2>                                     ok
+  t_rejects<BookV1>                                   ok
+  t_rejects<BookV2>                                   ok
+  t_bitmap_edges<BookV1>                              ok
+  t_bitmap_edges<BookV2>                              ok
+  t_hash_stress_small_table                           ok
+  t_full_table                                        ok
+  t_differential                                      ok
+  t_through_parser                                    ok
+  t_no_alloc_hot_path                                 [V2 allocs: 0, V1 allocs: 162818] ok
+  t_generator_is_valid_and_deterministic              ok
+  t_capture_roundtrip                                 ok
+test_order_book: all tests passed
+./build/test_spsc_asan
+test_spsc
+  t_single_thread_semantics                           ok
+  t_claim_commit_in_place                             ok
+  t_capacity_must_be_power_of_two                     ok
+  t_alignment_no_false_sharing                        ok
+  t_two_threads_small_ring                            ok
+  t_two_threads_medium_ring                           ok
+  t_two_threads_pinned                                ok
+  t_mutex_ring_two_threads                            ok
+  t_cv_ring_two_threads                               ok
+  t_cv_ring_close_wakes_sleeper                       ok
+test_spsc: all tests passed
+./build/test_order_book_o2
+test_order_book
+  t_basic<BookV1>                                     ok
+  t_basic<BookV2>                                     ok
+  t_rejects<BookV1>                                   ok
+  t_rejects<BookV2>                                   ok
+  t_bitmap_edges<BookV1>                              ok
+  t_bitmap_edges<BookV2>                              ok
+  t_hash_stress_small_table                           ok
+  t_full_table                                        ok
+  t_differential                                      ok
+  t_through_parser                                    ok
+  t_no_alloc_hot_path                                 [V2 allocs: 0, V1 allocs: 162818] ok
+  t_generator_is_valid_and_deterministic              ok
+  t_capture_roundtrip                                 ok
+test_order_book: all tests passed
+./build/test_spsc_o2
+test_spsc
+  t_single_thread_semantics                           ok
+  t_claim_commit_in_place                             ok
+  t_capacity_must_be_power_of_two                     ok
+  t_alignment_no_false_sharing                        ok
+  t_two_threads_small_ring                            ok
+  t_two_threads_medium_ring                           ok
+  t_two_threads_pinned                                ok
+  t_mutex_ring_two_threads                            ok
+  t_cv_ring_two_threads                               ok
+  t_cv_ring_close_wakes_sleeper                       ok
+test_spsc: all tests passed
+make --no-print-directory py-test
+BUILD_DIR=/home/vinay/llp/build python3 -m unittest discover -s tests -p 'test_tools.py' -v 2>&1 | tail -30
+/home/vinay/llp/tests/test_tools.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp671w6f9j/r.json' mode='r' encoding='UTF-8'>
+  return rc, st, json.load(open(out)), len(packets)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/vinay/llp/tests/test_tools.py:133: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  rc, st, r, n = self.run_once(25)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_no_loss_final_book_matches (test_tools.TestUdpEndToEnd.test_no_loss_final_book_matches) ... /home/vinay/llp/tests/test_tools.py:119: ResourceWarning: unclosed <socket.socket fd=4, family=2, type=2, proto=0, laddr=('0.0.0.0', 34497)>
+  st = replay.replay(packets, "127.0.0.1", port, 20000, drop_every=drop_every)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/vinay/llp/tests/test_tools.py:123: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/tmp6ze7t6b7/r.json' mode='r' encoding='UTF-8'>
+  return rc, st, json.load(open(out)), len(packets)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/vinay/llp/tests/test_tools.py:126: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='UTF-8'>
+  rc, st, r, n = self.run_once(0)
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_capture_file_roundtrip (test_tools.TestWireFormat.test_capture_file_roundtrip) ... /home/vinay/llp/tests/test_tools.py:60: ResourceWarning: unclosed file <_io.BufferedWriter name='/tmp/tmp9tyvm1q2/x.mdf'>
+  open(f, "wb").write(b"NOPE")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_every_truncation_is_rejected (test_tools.TestWireFormat.test_every_truncation_is_rejected) ... ok
+test_layout_bytes (test_tools.TestWireFormat.test_layout_bytes) ... ok
+test_malformed (test_tools.TestWireFormat.test_malformed) ... ok
+test_roundtrip (test_tools.TestWireFormat.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 3.922s
+
+OK

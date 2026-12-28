@@ -1,0 +1,10 @@
+env: AMD Ryzen 7 7735HS with Radeon Graphics | 16 cpus | VM | tsc 3.194 GHz | 13.3.0
+pipeline: mode=udp queue=spsc book=v2 ring=1024 rate=max cpus rx=0 strat=2
+  83334 packets, 1000000 messages, 20.4 MB in 1.667 s  ->  0.60 M msgs/s, 50 k packets/s
+  lost(seq gaps)=0 reordered=0 parse_errors=0 ring_full_stalls=0 ring_full_drops=0
+  e2e (rx -> book updated)         n=78334     min 267 | p50 623 | p90 895 | p99 1375 | p99.9 10495 | p99.99 30207 | max 43121 | mean 691.7 (ns)
+  queue wait in ring               n=78334     min 76 | p50 119 | p90 135 | p99 215 | p99.9 8191 | p99.99 28159 | max 42350 | mean 149.2 (ns)
+  proc (parse+book+signal)         n=78334     min 160 | p50 503 | p90 767 | p99 1087 | p99.9 2015 | p99.99 14591 | max 20719 | mean 542.5 (ns)
+  wire age (sender ts -> rx)       n=78334     min 2942 | p50 4223 | p90 5759 | p99 14079 | p99.9 47103 | p99.99 135167 | max 201188 | mean 4701.0 (ns)
+  final book digest vs reference: MATCH
+  wrote results/Sanji.json
